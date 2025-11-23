@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" class="numeric">
+  <info>
+    <title>IEEE (modified) — collapse citation ranges</title>
+    <id>http://www.zotero.org/styles/ieee-modified-collapse</id>
+    <link href="http://www.zotero.org/styles/ieee" rel="independent-parent"/>
+    <author>
+      <name>ChatGPT Modified IEEE</name>
+    </author>
+    <category citation-format="numeric"/>
+    <summary>Modified IEEE-style CSL that collapses consecutive citation numbers into ranges (e.g., [1–4]) and preserves DOI in bibliography.</summary>
+    <updated>2025-11-23T00:00:00+00:00</updated>
+  </info>
+
+  <citation collapse="citation-number" collapse-delimiter="–" disambiguate-add-year-suffix="true">
+    <sort>
+      <key variable="citation-number"/>
+    </sort>
+    <layout prefix="[" suffix="]" delimiter=", ">
+      <group delimiter=", ">
+        <text variable="citation-number"/>
+      </group>
+    </layout>
+  </citation>
+
+  <bibliography et-al-min="7" et-al-use-first="1" entry-spacing="0" line-spacing="1">
+    <sort>
+      <key variable="citation-number"/>
+    </sort>
+    <layout>
+      <text variable="citation-number" prefix="[" suffix="] "/>
+      <group delimiter=" ">
+        <names variable="author">
+          <name and="text" delimiter=", " initialize-with=". "/>
+        </names>
+        <date variable="issued" prefix="(" suffix=")">
+          <date-part name="year"/>
+        </date>
+        <text variable="title" quotes="true" prefix=" "/>
+        <text variable="container-title" prefix=", "/>
+        <group prefix=", " delimiter=", ">
+          <text variable="volume" prefix="vol. "/>
+          <text variable="issue" prefix="no. "/>
+          <text variable="page" prefix="pp. "/>
+        </group>
+        <text variable="DOI" prefix=", doi: "/>
+      </group>
+      <text value="."/>
+    </layout>
+  </bibliography>
+</style>
